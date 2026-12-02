@@ -17,11 +17,18 @@ jobs:
   build:
     name: Build
     runs-on: ubuntu-26.04
+    container: docker.io/library/fedora:latest@sha256:a7d72ba2745b100a3351087472e5ee7b2450af7cf331e7673007e3817612839c
     if: github.triggering_actor == 'exponent64'
     permissions:
       contents: read # Needed to pull the repo for the build
 
     steps:
+      - name: Install pkgs
+        run: |
+          dnf upgrade -y --refresh
+          dnf install -y nodejs git
+          dnf builddep -y wine
+
       - name: Checkout repo
         uses: actions/checkout@v7.0.1
         with:
@@ -29,15 +36,5 @@ jobs:
 
       - name: Build Wine
         run: |
-          sudo apt-get update -y
-          sudo apt-get upgrade -y
-          sudo tee /etc/apt/sources.list.d/ubuntu-src.sources > /dev/null <<EOF
-          Types: deb-src
-          URIs: http://archive.ubuntu.com/ubuntu/
-          Suites: "${UBUNTU_CODENAME}" "${UBUNTU_CODENAME}"-updates
-          Components: main universe
-          Signed-By: /usr/share/keyrings/ubuntu-archive-keyring.gpg
-          EOF
-          sudo apt-get -y build-dep wine
           chmod +x build.sh
           ./build.sh
