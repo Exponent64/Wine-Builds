@@ -29,8 +29,9 @@ jobs:
 
       - name: Build Wine
         run: |
-          sudo apt update -y
-          sudo apt upgrade -y
-          sudo apt-get build-dep wine
+          sudo apt-get update -y
+          sudo apt-get upgrade -y
+          sudo sed -i 's/^Types: deb$/Types: deb deb-src/' /etc/apt/sources.list.d/ubuntu.sources
+          sudo apt-get -y build-dep wine
           chmod +x build.sh
           ./build.sh
