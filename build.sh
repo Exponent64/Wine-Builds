@@ -13,6 +13,7 @@ cd "wine-${WINE_COMMIT}"
 mkdir -p "${TARGET_DIR}"
 ./configure --enable-archs=i386,x86_64 --without-oss --disable-winemenubuilder --disable-tests --prefix "${BUILD_DIR}"
 make -j"$(nproc)"
+make install
 
 ls -la "${BUILD_DIR}/bin"
 
