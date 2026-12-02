@@ -13,12 +13,8 @@ cd "wine-${WINE_COMMIT}"
 mkdir -p "${TARGET_DIR}"
 ./configure --enable-archs=i386,x86_64 --without-oss --disable-winemenubuilder --disable-tests --prefix "${BUILD_DIR}"
 make -j"$(nproc)"
-make install
 
 ls -la "${BUILD_DIR}/bin"
-
-rm -rfv "${BUILD_DIR}/bin/wine" "${BUILD_DIR}/bin/wine-preloader"
-cp "${BUILD_DIR}/bin/wine64" "${BUILD_DIR}/bin/wine"
 
 tar -Jcf "${TARGET_DIR}/build-wine.tar.xz" "${BUILD_DIR}"
 
