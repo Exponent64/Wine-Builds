@@ -31,7 +31,13 @@ jobs:
         run: |
           sudo apt-get update -y
           sudo apt-get upgrade -y
-          sudo sed -i 's/^Types: deb$/Types: deb deb-src/' /etc/apt/sources.list.d/ubuntu.sources
+          sudo tee /etc/apt/sources.list.d/ubuntu-src.sources > /dev/null <<EOF
+          Types: deb-src
+          URIs: http://archive.ubuntu.com/ubuntu/
+          Suites: "${UBUNTU_CODENAME}" "${UBUNTU_CODENAME}"-updates
+          Components: main universe
+          Signed-By: /usr/share/keyrings/ubuntu-archive-keyring.gpg
+          EOF
           sudo apt-get -y build-dep wine
           chmod +x build.sh
           ./build.sh
