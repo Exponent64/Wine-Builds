@@ -1,0 +1,36 @@
+# SPDX-FileCopyrightText: Copyright 2026 Exponent64
+#
+# SPDX-License-Identifier: Apache-2.0
+
+name: build
+
+permissions: {}
+
+on:
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref || github.run_id }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: Build
+    runs-on: ubuntu-26.04
+    if: github.triggering_actor == 'exponent64'
+    permissions:
+      contents: read # Needed to pull the repo for the build
+
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Build Wine
+        run: |
+          sudo apt update -y
+          sudo apt upgrade -y
+          sudo apt-get build-dep wine
+          chmod +x build.sh
+          ./build.sh
